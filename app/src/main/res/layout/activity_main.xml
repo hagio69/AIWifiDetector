@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="AI 안경 탐지기"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="시험 감독 보조용 도구입니다. 세 가지 방법을 함께 쓰면 정확도가 올라갑니다. 탐지 결과는 '의심'일 뿐이니 최종 확인은 감독관이 직접 해 주세요."
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/btnBle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="① 블루투스 탐지 (가장 추천)" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="주변 BLE 신호에서 Meta·Ray-Ban·Snap 등 제조사 ID를 찾아냅니다. 기기를 누르면 신호 세기로 위치를 좁힐 수 있어요."
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnWifi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="② 와이파이 탐지" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="주변 핫스팟과 Wi-Fi Direct 기기를 찾습니다. (Android는 2분에 4번까지만 새로 스캔할 수 있어요)"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnLens"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="③ 카메라 렌즈 반사 탐지" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="플래시를 비춰 안경테의 작은 카메라 렌즈가 반짝이는 점을 찾습니다. 영상은 저장하지 않아요."
+            android:textSize="13sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="※ 탐지만 합니다. 전파 차단(재밍)은 전파법 위반이라 넣지 않았습니다."
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>

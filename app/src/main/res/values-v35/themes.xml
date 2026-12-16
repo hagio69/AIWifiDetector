@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- targetSdk 35부터 화면이 상태바 밑까지 늘어나는 것(edge-to-edge)을 끄고 예전 배치 유지 -->
+    <style name="Theme.AiGlassDetector" parent="Theme.Material3.DayNight">
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+</resources>
