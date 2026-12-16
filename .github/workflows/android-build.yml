@@ -1,0 +1,36 @@
+# GitHub에 올리면(push) 자동으로 APK를 빌드합니다.
+# 결과물: Actions 탭 > 해당 실행 > 아래쪽 Artifacts 의 'app-debug-apk'
+name: Android APK 빌드
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:   # Actions 탭에서 'Run workflow' 버튼으로 수동 실행
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 코드 받기
+        uses: actions/checkout@v4
+
+      - name: JDK 17 설치
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Gradle 준비 (캐시)
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: gradlew 실행 권한 (윈도우에서 올린 경우 대비)
+        run: chmod +x ./gradlew
+
+      - name: 디버그 APK 빌드
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: APK 업로드
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
